@@ -1,0 +1,23 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local build diagnostics
+/build_ui*.log
+/hvigor_*.txt
+
+# Assistant notes
+/.workbuddy-ai/

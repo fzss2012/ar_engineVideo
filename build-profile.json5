@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\sss\\.ohos\\config\\default_ar_engineVideo_Jiilrjg4EsqppUGpcd2jzD1V9ka2iZq7JLOIciCSk3Y=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BAAD9DF911AAD86BD46A4A0D548ED9B726784E5F134D6811D9C0DFFB17FD585C0DC50E49885197D",
+          "profile": "C:\\Users\\sss\\.ohos\\config\\default_ar_engineVideo_Jiilrjg4EsqppUGpcd2jzD1V9ka2iZq7JLOIciCSk3Y=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\sss\\.ohos\\config\\default_ar_engineVideo_Jiilrjg4EsqppUGpcd2jzD1V9ka2iZq7JLOIciCSk3Y=.p12",
+          "storePassword": "0000001BAD34A2AADAF752867B5D9248A7A36369D5BA69DF5D312AD570CF3919D4E764341F86681D097A72"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.1.1(24)",
+        "compatibleSdkVersion": "6.1.1(24)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

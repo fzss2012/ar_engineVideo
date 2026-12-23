@@ -1,0 +1,36 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "upload_background",
+      "value": "#F4F7FC"
+    },
+    {
+      "name": "upload_surface",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "upload_text",
+      "value": "#142135"
+    },
+    {
+      "name": "upload_secondary",
+      "value": "#465874"
+    },
+    {
+      "name": "upload_border",
+      "value": "#BEC9D9"
+    },
+    {
+      "name": "upload_accent",
+      "value": "#1B54B3"
+    },
+    {
+      "name": "upload_error",
+      "value": "#982E28"
+    }
+  ]
+}

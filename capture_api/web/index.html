@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>采集资料库</title>
+  <link rel="stylesheet" href="./app.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">采集资料库</a>
+    <select id="datasets" aria-label="数据集" hidden></select>
+    <button id="sign-out" class="quiet" hidden>退出</button>
+  </header>
+  <main id="login">
+    <form id="login-form" class="panel login-form">
+      <h1>登录采集资料库</h1>
+      <div id="password-fields" class="login-fields">
+        <label>用户名<input id="username" maxlength="128" autocomplete="username" required></label>
+        <label>密码<input id="password" type="password" autocomplete="current-password" required></label>
+      </div>
+      <label id="token-fields" hidden>短期身份令牌<input id="token" type="password" autocomplete="off" disabled></label>
+      <div class="actions">
+        <button id="submit-login" class="primary">登录</button>
+        <button id="switch-login" type="button">使用短期令牌</button>
+      </div>
+      <p id="login-message" role="status"></p>
+    </form>
+  </main>
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="dataset-heading">
+        <h2 id="dataset-title">数据集</h2>
+        <p id="dataset-info" class="muted"></p>
+        <button id="edit-dataset" class="quiet" hidden>编辑数据集</button>
+      </div>
+      <nav id="views" aria-label="采集视图">
+        <button data-view="library">全部采集</button>
+        <button data-view="diagnostics">中止诊断</button>
+        <button data-view="uploads">上传任务</button>
+        <button data-view="trash">回收站</button>
+      </nav>
+      <div class="tree-heading"><h2>目录</h2><button id="add-folder" class="quiet" hidden>新建</button></div>
+      <nav id="tree" aria-label="数据集目录"></nav>
+    </aside>
+    <main class="main">
+      <div class="main-heading">
+        <div><nav id="crumbs" aria-label="当前位置"></nav><h1 id="view-name">全部采集</h1></div>
+        <div class="actions">
+          <button id="folder-actions" hidden>管理目录</button>
+          <button id="upload" class="primary" hidden>上传</button>
+        </div>
+      </div>
+      <div id="stats" class="stats"></div>
+      <form id="filters" class="filters">
+        <label>搜索<input name="q" type="search" placeholder="标题或会话 ID"></label>
+        <label>模式<select name="mode"><option value="">全部</option><option value="object">物体</option><option value="portrait">人像</option><option value="room">房间</option><option value="free">自由</option></select></label>
+        <label>评级<select name="grade"><option value="">全部</option><option>A</option><option>B</option><option>C</option></select></label>
+        <label>开始时间<input type="datetime-local" name="from"></label>
+        <label>结束时间<input type="datetime-local" name="to"></label>
+        <button>筛选</button>
+      </form>
+      <div id="notice" role="status" class="notice"></div>
+      <section id="items" class="items" aria-label="采集列表"></section>
+      <button id="more" hidden>加载更多</button>
+    </main>
+    <aside id="detail" class="detail" aria-label="采集详情" hidden></aside>
+  </div>
+  <dialog id="dialog">
+    <form id="dialog-form">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-fields"></div>
+      <p id="dialog-status" role="status"></p>
+      <div class="actions"><button type="button" id="close-dialog">关闭</button><button id="submit-dialog" class="primary">保存</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
