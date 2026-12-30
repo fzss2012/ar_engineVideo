@@ -115,7 +115,7 @@ struct Upload {
     this.connected = true;
     this.datasets = datasets;
     AppStorage.setOrCreate('captureUploadOrigin', this.origin);
-    this.jobs = this.client.matchingJobs();
+    this.jobs = await this.client.matchingJobs();
     if (datasets.length > 0) {
       await this.chooseDataset(datasets[0].slug);
     } else {
@@ -218,7 +218,7 @@ struct Upload {
     } catch (error) {
       this.message = (error as Error).message;
     } finally {
-      this.jobs = this.client.matchingJobs();
+      await this.refreshJobs();
       this.transferring = false;
     }
   }
@@ -231,8 +231,16 @@ struct Upload {
     } catch (error) {
       this.message = (error as Error).message;
     } finally {
-      this.jobs = this.client.matchingJobs();
+      await this.refreshJobs();
       this.working = false;
+    }
+  }
+
+  private async refreshJobs(): Promise<void> {
+    try {
+      this.jobs = await this.client.matchingJobs();
+    } catch (error) {
+      this.message = '本地上传任务读取失败：' + (error as Error).message;
     }
   }
 

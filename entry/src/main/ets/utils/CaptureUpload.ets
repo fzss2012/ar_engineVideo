@@ -358,15 +358,19 @@ export class CaptureUploads {
     return (JSON.parse((await this.request(url)).body) as Folders).items;
   }
 
-  matchingJobs(): Job[] {
-    this.ensureDirectory();
+  async matchingJobs(): Promise<Job[]> {
+    if (!await fileIo.access(this.directory)) {
+      await fileIo.mkdir(this.directory);
+    }
     const results: Job[] = [];
-    for (const name of fileIo.listFileSync(this.directory)) {
+    const names: string[] = await fileIo.listFile(this.directory);
+    for (const name of names) {
       if (!name.endsWith('.json') || !UUID.test(name.slice(0, -5))) {
         continue;
       }
       try {
-        const job = JSON.parse(fileIo.readTextSync(this.directory + '/' + name)) as Job;
+        const data: string = await fileIo.readText(this.directory + '/' + name);
+        const job: Job = JSON.parse(data) as Job;
         if (job.origin === this.origin && job.subject === this.subject && job.client_upload_id === name.slice(0, -5)) {
           results.push(job);
         }
